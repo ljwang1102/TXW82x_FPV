@@ -839,8 +839,7 @@ Board: txw82x
           <FileOption/>
         </File>
       </VirtualDirectory>
-      <VirtualDirectory Name="sdhost">
-      </VirtualDirectory>
+      <VirtualDirectory Name="sdhost"/>
       <VirtualDirectory Name="sysaes">
         <File Name="../../sdk/driver/sysaes/hg_sysaes_v3.c">
           <FileOption/>
@@ -4269,7 +4268,9 @@ Board: txw82x
             <File Name="../../sdk/lib/multimedia/video/demuxer/avi_demuxer.c">
               <FileOption/>
             </File>
-            <File Name="../../sdk/lib/multimedia/video/demuxer/mp4.h"/>
+            <File Name="../../sdk/lib/multimedia/video/demuxer/mp4.h">
+              <FileOption/>
+            </File>
           </VirtualDirectory>
         </VirtualDirectory>
         <VirtualDirectory Name="image">
@@ -11293,6 +11294,8 @@ Board: txw82x
         <UseHardFloat>yes</UseHardFloat>
         <UseEnhancedLRW>yes</UseEnhancedLRW>
         <UseContinueBuild>no</UseContinueBuild>
+        <ToolchainID/>
+        <ToolchainVersion/>
         <UseSemiHost>no</UseSemiHost>
       </Target>
       <Output>
@@ -11361,6 +11364,7 @@ Board: txw82x
         <IncludeAllLibs>no</IncludeAllLibs>
         <LinkSpecsType>none</LinkSpecsType>
         <LinkUseNewlibNano>no</LinkUseNewlibNano>
+        <LinkUseMinilibc>no</LinkUseMinilibc>
       </Linker>
       <Debug>
         <LoadApplicationAtStartup>no</LoadApplicationAtStartup>
@@ -11445,6 +11449,12 @@ Board: txw82x
         <Command>$(ProjectPath)/CSKYFlashProgramerConsole.bat</Command>
         <Arguments>$(CDKPath) CSKYFlashProgramerCfg</Arguments>
       </Flash>
+      <XCE>
+        <XCEEnable>no</XCEEnable>
+        <XCEWithBuildSystem>no</XCEWithBuildSystem>
+        <XCEDescriptionFile/>
+        <XCEOtherFlags/>
+      </XCE>
     </BuildConfig>
   </BuildConfigs>
 </Project>

@@ -75,6 +75,7 @@ static int app_720p_audio_resume(void *param1, void *param2, void *param3, void 
     return RET_OK;
 }
 
+#if FS_EN
 static int app_720p_sd_suspend(void *param1, void *param2, void *param3, void *param4)
 {
     extern void sys_mount_device(uint16 dev_id, uint16 dev_type, uint8 umount);
@@ -89,6 +90,7 @@ static int app_720p_sd_resume(void *param1, void *param2, void *param3, void *pa
     fatfs_sd0_init();
     return RET_OK;
 }
+#endif
 
 static int app_720p_post_resume(void *param1, void *param2, void *param3, void *param4)
 {
@@ -103,12 +105,14 @@ static const struct lowPower_module_ops app_720p_lowpower_modules[] = {
         app_720p_prev_resume,
         {NULL, NULL, NULL, NULL},
     },
+#if FS_EN
     {
         "sd",
         app_720p_sd_suspend,
         app_720p_sd_resume,
         {NULL, NULL, NULL, NULL},
     },
+#endif
     {
         "mipi",
         app_720p_mipi_suspend,
