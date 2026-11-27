@@ -206,8 +206,6 @@ static void sys_print_dbgtop(uint32 *buff, uint32 size)
 {
     if (sys_status.dbg_top) {  //打印CPU使用率
         cpu_loading_print(sys_status.dbg_top == 2, (struct os_task_info *)buff, size / sizeof(struct os_task_info));
-    } else {
-        os_printf("cpu loading: %d%%\r\n", os_cpuloading());
     }
 }
 
@@ -217,11 +215,6 @@ static void sys_print_dbgheap(uint32 *buff, uint32 size)
         sysheap_status(&sram_heap, buff, size / 4, 0);
 #ifdef PSRAM_HEAP
         sysheap_status(&psram_heap, buff, size / 4, 0);
-#endif
-    } else {
-        os_printf("sram heap: total=%d, free=%d\r\n", sysheap_totalsize(&sram_heap), sysheap_freesize(&sram_heap));
-#ifdef PSRAM_HEAP
-        os_printf("psram heap: total=%d, free=%d\r\n", sysheap_totalsize(&psram_heap), sysheap_freesize(&psram_heap));
 #endif
     }
 }

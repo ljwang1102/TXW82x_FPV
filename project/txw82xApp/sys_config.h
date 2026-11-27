@@ -39,6 +39,11 @@
 #define CONFI_CORE_DCACHE_MAINT_EN      1
 #endif
 
+// Core CPU(CPU1)的打印级别: 0=全部打印, 6=屏蔽无级别/DEBUG刷屏日志(保留INFO及以上)
+#ifndef CONFIG_CORE_PRINT_LEVEL
+#define CONFIG_CORE_PRINT_LEVEL         0
+#endif
+
 // Core CPU(CPU1)的 Heap 大小. 【默认从 SRAM内存池 中分配】
 #ifndef CONFIG_CORE_HEAP_SIZE
 #define CONFIG_CORE_HEAP_SIZE          (40*1024)

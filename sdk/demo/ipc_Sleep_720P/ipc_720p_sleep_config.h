@@ -64,6 +64,7 @@ MJPG(1路):  MJPG:  10-30(mjpg节点)*16K = 160K-480K  (不同分辨率以及质
 #define WIFI_MODE_DEFAULT               WIFI_MODE_STA
 #define BLE_SUPPORT                     1
 #define SYS_APP_BLENC                   2           // 1：广播配网（微信小程序），2：BLE GATT配网（共存模式）
+#define CONFIG_CORE_PRINT_LEVEL         6           // 屏蔽 CPU1 调试刷屏日志(如 lmac_bgn_lo_freq_set / 周期状态表)，保留 INFO 及以上
 #define WIFI_ACS_CHAN_LISTS             0x1FFF      //要扫描的信道。每1bit对应1个信道(bit 0~11 -> chan 1~12)
 #define WIFI_PREVENT_PS_MODE_EN         1           //是否尽可能的阻止sta进入休眠
 #define WIFI_TX_AGG_EN                  1           //没时延要求可以开聚合。一般来说连路由就设1，连手机就设0

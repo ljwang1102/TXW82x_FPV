@@ -21,6 +21,7 @@
 #include "sysevt_usb/sysevt_usb.h"
 
 extern void sys_event_hdl_wifi_pair(uint32 event_id, uint32 data, uint32 priv);
+extern void sys_event_ble_netconfig(uint32 event_id, uint32 data, uint32 priv);
 extern int32 sys_wifi_event_hdl_wifi_pair(uint8 ifidx, uint16 evt, uint32 param1, uint32 param2);
 extern int32 sys_wifi_event_hdl_pairled(uint8 ifidx, uint16 evt, uint32 param1, uint32 param2);
 extern void sys_mount_device(uint16 dev_id, uint16 dev_type, uint8 umount);
@@ -151,6 +152,9 @@ sysevt_hdl_res sys_event_hdl(uint32 event_id, uint32 data, uint32 priv)
 
     sys_event_hdl_dhcp(event_id, data, priv);
     sys_event_hdl_lte(event_id, data, priv);
+#if SYS_APP_BLENC
+    sys_event_ble_netconfig(event_id, data, priv);
+#endif
 
     system_event_usbh_video_hdl(event_id, data, priv);
     sys_event_hdl_dsleep(event_id, data, priv);         //put last
@@ -222,9 +226,6 @@ int32 sys_wifi_event_cb(uint8 ifidx, uint16 evt, uint32 param1, uint32 param2)
     /*
      * 继续添加其他模块的处理函数 ...
      */
-#if SYS_APP_BLENC
-    ret |= sys_event_ble_netconfig(ifidx, evt, param1, param2);
-#endif
 
     ret |= sys_wifi_event_hdl_default(ifidx, evt, param1, param2);
     return ret;
