@@ -503,6 +503,7 @@ static void sensor_power_on(uint32_t csi_dev_id)
             gpio_set_val(rsn, 0);
             os_sleep_ms(20);
             gpio_set_val(rsn, 1);
+            os_sleep_ms(10);
 
         }
 

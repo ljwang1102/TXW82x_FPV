@@ -76,7 +76,7 @@ static int32_t app_hardware_init(void)
     iic_thread_init();
     // sensor信息初始化
     sensor_info_init();
-    mipi_csi_hardware_config(HG_MIPI_CSI_DEVID, 1, CAM_SINGLE_MASTER_MODE, 0, SENSOR_TYPE_MASTER, 24, NULL);
+    mipi_csi_hardware_config(HG_MIPI_CSI_DEVID, 2, CAM_SINGLE_MASTER_MODE, 0, SENSOR_TYPE_MASTER, 25, NULL);
     get_single_mipi(HG_MIPI_CSI_DEVID, &w, &h);
     // isp初始化
     isp_cfg_dev();
