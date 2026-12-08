@@ -368,10 +368,17 @@ void GC20C3_ae_adjust(struct isp_exposure_opt *p_cfg)
     uint32 gain         = (p_cfg->analog_gain) >> 2; 
     uint8  *addr        = (uint8 *)p_cfg->data.addr;
 
-    for (i = 0; i < gc20C3_total; i++)
+    if (gain < gc20C3_gainLevelTable[0]) {
+        gain = gc20C3_gainLevelTable[0];
+    }
+
+    for (i = 0; i < gc20C3_total - 1; i++)
     {
         if ((gc20C3_gainLevelTable[i] <= gain) && (gain < gc20C3_gainLevelTable[i + 1]))
             break;
+    }
+    if (i >= ARRAY_SIZE(gc20C3_regValTable)) {
+        i = ARRAY_SIZE(gc20C3_regValTable) - 1;
     }
 
     tol_dig_gain = gain * 1024 / gc20C3_gainLevelTable[i];

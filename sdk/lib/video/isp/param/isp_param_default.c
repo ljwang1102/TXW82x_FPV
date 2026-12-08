@@ -91,9 +91,9 @@ static const TYPE_HGISP_CFG_AWB default_master_awb = {
     .awb_crop_pixel_end_v 	= 0,
 
     .sensor_awb = {
-        .default_gain   = {427,256,256,447},
-        .awb_min_gain   = {260,256,256,360},
-        .awb_max_gain   = {551,256,256,768},
+        .default_gain   = {400,256,256,400},
+        .awb_min_gain   = {220,256,256,220},
+        .awb_max_gain   = {700,256,256,800},
     
         .coarse_constraint = {
             .coarse_min_bg =  60,
@@ -127,7 +127,7 @@ static const TYPE_HGISP_CFG_AWB default_master_awb = {
 /* ---------- AE 参数 (struct hgisp_cfg_ae) ---------- */
 static const struct hgisp_cfg_ae default_master_ae = {
         .ae_manual_en              = 0,
-        .luma_target               = 65, 
+        .luma_target               = 66, 
         .luma_weight_sum           = 610,
         .luma_weight               = { 20, 20, 20, 20, 20,
                                        20, 30, 30, 30, 20,
@@ -143,8 +143,8 @@ static const struct hgisp_cfg_ae default_master_ae = {
         .hist_crop_end_h           = 0,
         .hist_crop_end_v           = 0,
         .ae_lock_cnt               = 10,
-        .ae_lock_tolerance         = 4,
-        .ae_unlock_tolerance       = 12,
+        .ae_lock_tolerance         = 5,
+        .ae_unlock_tolerance       = 14,
 		.exposure_alpha            = 16,
         .reduce_fps_en             = 0,
         .lowlight_lsb_gain_en      = 0,
@@ -165,7 +165,7 @@ static const struct hgisp_cfg_ae default_master_ae = {
         .abl_bv_thr[0]			   = 1e20,
         .abl_bv_thr[1]			   = 1e20,
         .aoe_bv_thr[0]			   = 0,
-        .aoe_bv_thr[0]			   = 0,
+        .aoe_bv_thr[1]			   = 0,
         .abl_hist_thr[0]		   = 50,			// hist
         .abl_hist_thr[1]		   = 236,
         .dark_pixel_low_ratio	   = 0.60,
@@ -187,14 +187,14 @@ static const struct hgisp_cfg_ae default_master_ae = {
         .stg_ratio_slope           = 0.3*256,
         .stg_max_offset            = 20,
         
-        .anti_flicker_en		   = 0,
+        .anti_flicker_en		   = 1,
         .flicker_freq 			   = 50,	
         .flicker_gain_th		   = 64<<8,
     
     .sensor_ae = {
-        .dark_scene_target_lut = {50, 65},
+        .dark_scene_target_lut = {56, 66},
         .dark_scene_bv_lut     = {47, 363},
-        .hs_scene_limit_lut    = {65, 75},
+        .hs_scene_limit_lut    = {66, 82},
         .hs_scene_bv_lut       = {363, 3022},
         .lowlight_lsb_bv_lut   = {47, 94, 195, 381, 781, 1636, 3225, 1e30},
         .lowlight_lsb_gain_lut = {16, 16,  16,  16,  16,   16,   16,   16}, 
@@ -211,9 +211,9 @@ static const _Sensor_BLC default_master_blc = {
 
 /* ---------- CCM ---------- */
 static const _Sensor_CCM default_master_ccm = {
-    480,  -95,  -64,
-   -208,  456, -200,
-    -16, -105,  520,
+    416,  -72,  -16,
+   -160,  400, -168,
+      0,  -72,  440,
       0,    0,    0,
 };
 
@@ -222,19 +222,19 @@ const _Sensor_GAMMA_BV default_master_gamma =
 {
     .adj_by_bv  = 1,
     .bv         = { 29491, 3534, 1599, 347, 222, 115, 57, 34 },
-    .y_alpha    = { 255, 255, 192, 192, 128, 128, 64, 64 },
-    .rgb_alpha  = { 255, 255, 192, 192, 128, 128, 64, 64 },
+    .y_alpha    = { 255, 255, 240, 224, 192, 160, 128, 96 },
+    .rgb_alpha  = { 255, 255, 240, 224, 192, 160, 128, 96 },
 };
 
 /*  DEFAULT Master CSC 参数 */
 const _Sensor_CSC default_master_csc = 
 {
     .rgb2yuv_gamut         = ISP_YUV_GAMUT_BT709,
-    .rgb2yuv_range         = ISP_YUV_RANGE_NARROW,
+    .rgb2yuv_range         = VIDEO_YUV_RANGE_TYPE ? ISP_YUV_RANGE_FULL : ISP_YUV_RANGE_NARROW,
     .yuv2rgb_in_gamut      = ISP_YUV_GAMUT_BT709,
-    .yuv2rgb_in_range      = ISP_YUV_RANGE_NARROW,
+    .yuv2rgb_in_range      = VIDEO_YUV_RANGE_TYPE ? ISP_YUV_RANGE_FULL : ISP_YUV_RANGE_NARROW,
     .yuv2rgb_out_gamut     = ISP_YUV_GAMUT_BT709,
-    .yuv2rgb_out_range     = ISP_YUV_RANGE_NARROW,
+    .yuv2rgb_out_range     = VIDEO_YUV_RANGE_TYPE ? ISP_YUV_RANGE_FULL : ISP_YUV_RANGE_NARROW,
     .y_gamma_alpha         = 0xff,
     .rgb_gamma_alpha       = 0xff,
     .gamma_alpha_map       = (_Sensor_GAMMA_BV *)&default_master_gamma,
@@ -255,10 +255,10 @@ static const _Sensor_DPC default_master_dpc = {
 /* ---------- CE ---------- */
 static const _Sensor_BV2COLENH default_master_ce = {
     .sensor_ce = {
-        .yuv_range     = 0,    // 0: narrow range, 1: full range
-        .luma          = 50,   // range: 0 ~ 100
-        .contrast      = 56,   // range: 0 ~ 100
-        .saturation    = 55,   // range: 0 ~ 100
+        .yuv_range     = VIDEO_YUV_RANGE_TYPE ? 1 : 0,    // 0: narrow range, 1: full range
+        .luma          = 53,   // range: 0 ~ 100
+        .contrast      = 58,   // range: 0 ~ 100
+        .saturation    = 62,   // range: 0 ~ 100
         .hue           = 0,    // range: -180 ~ 180
         .ce_in_ofs_y   = 128,
         .ce_in_ofs_cb  = 128,
@@ -269,14 +269,14 @@ static const _Sensor_BV2COLENH default_master_ce = {
         .adj_by_bv_en  = 1,
     },
     .bv2colenh_map = {
-        {.bv = 29491, .hue = 0, .luma = 50, .contrast = 56, .saturation = 57},
-        {.bv =  3534, .hue = 0, .luma = 50, .contrast = 56, .saturation = 57},
-        {.bv =  1599, .hue = 0, .luma = 50, .contrast = 56, .saturation = 57},
-        {.bv =   347, .hue = 0, .luma = 50, .contrast = 56, .saturation = 50},
-        {.bv =   222, .hue = 0, .luma = 50, .contrast = 56, .saturation = 50},
-        {.bv =   115, .hue = 0, .luma = 50, .contrast = 56, .saturation = 50},
-        {.bv =    57, .hue = 0, .luma = 50, .contrast = 56, .saturation = 50},
-        {.bv =    34, .hue = 0, .luma = 50, .contrast = 56, .saturation = 50},
+        {.bv = 29491, .hue = 0, .luma = 53, .contrast = 58, .saturation = 62},
+        {.bv =  3534, .hue = 0, .luma = 53, .contrast = 58, .saturation = 62},
+        {.bv =  1599, .hue = 0, .luma = 53, .contrast = 58, .saturation = 62},
+        {.bv =   347, .hue = 0, .luma = 53, .contrast = 58, .saturation = 58},
+        {.bv =   222, .hue = 0, .luma = 53, .contrast = 58, .saturation = 58},
+        {.bv =   115, .hue = 0, .luma = 53, .contrast = 58, .saturation = 58},
+        {.bv =    57, .hue = 0, .luma = 52, .contrast = 58, .saturation = 55},
+        {.bv =    34, .hue = 0, .luma = 52, .contrast = 58, .saturation = 55},
     },
 };
 
@@ -312,7 +312,7 @@ static const _Sensor_SHARP default_master_sharp = {
     .filt_type       = 1,
     .filt_sbit       = 8,
     .lpf_scale		 = 1,
-    .strength_lut    = { 64, 128},
+    .strength_lut    = {112, 176},
     .strength_bv_lut = {369,1528},
 };
 
@@ -348,14 +348,14 @@ static const _Sensor_CSUPP default_master_csupp[BV2CSUPP_ARRAY_NUM] = {
 static const _Sensor_YUVNR default_master_yuvnr[BV2YUVNR_ARRAY_NUM] = {
 // group is arranged from bright to dark
 // group 0:
-    {5,5,5,5,5,5,5,5,
-    128,255,0},
+    {3,3,3,3,3,3,3,3,
+    96,200,0},
 // group 1:
-    {10,10,10,10,10,10,10,10,
-    128,255,0},
+    {6,6,6,6,6,6,6,6,
+    112,220,0},
 // group 2:
-    {10,10,10,10,10,10,10,10,
-    255,255,0},
+    {8,8,8,8,8,8,8,8,
+    180,240,0},
 // group 3:
     {10,10,10,10,10,10,10,10,
     255,255,1},

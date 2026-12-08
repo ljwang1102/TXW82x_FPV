@@ -381,7 +381,13 @@ void isp_sensor_basic_init(struct hgisp_sensor_init *init,  const _Sensor_Adpt_ 
     sensor_ae->expo_frame_interval = p_sensor_init->sensor_isp_cfg.expo_update_delay ?: 1;
     sensor_ae->min_frame_vb = p_sensor_init->sensor_isp_cfg.min_frame_vb ?: 8;
 	sensor_ae->min_exposure_line = p_sensor_init->sensor_isp_cfg.min_frame_vb ?: 8;
-    sensor_ae->row_time_us = 30;
+    if (p_sensor_init->supported_modes[mode_index].fps_table[0].fps > 0 &&
+        p_sensor_init->supported_modes[mode_index].fps_table[0].vts > 0) {
+        sensor_ae->row_time_us = 1000000.0f / ((float)p_sensor_init->supported_modes[mode_index].fps_table[0].fps *
+                                               (float)p_sensor_init->supported_modes[mode_index].fps_table[0].vts);
+    } else {
+        sensor_ae->row_time_us = 30.0f;
+    }
 }
 
 static void *isp_param_load(uint16 *buff)

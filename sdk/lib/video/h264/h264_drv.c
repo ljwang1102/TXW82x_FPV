@@ -2000,10 +2000,10 @@ void h264_main_sensor_cfg(struct h264_device *p_h264,uint32_t w,uint32_t h,uint8
 	enc_cfg.wrap_width      = w;
 	enc_cfg.wrap_height     = h;
 	enc_cfg.src_from        = src_from;
-	enc_cfg.enc_bps 		= 2000; //Kbit pre second
+	enc_cfg.enc_bps 		= 4500; //Kbit pre second (1080P清晰画质，RC内部*0.7后约3.15Mbps)
 	
-	enc_cfg.still_enc_bps   = 600;    //Kbit pre second
-	enc_cfg.move_enc_bps    = 2000;   //Kbit pre second	
+	enc_cfg.still_enc_bps   = 3000;   //Kbit pre second
+	enc_cfg.move_enc_bps    = 4500;   //Kbit pre second	
 	enc_cfg.stilltomove     = 0;    //permil for judgmemnt is move or still
 	enc_cfg.move_keep_gop   = 5;
 	enc_cfg.frm_rate		= 25;	//fps
@@ -2011,7 +2011,7 @@ void h264_main_sensor_cfg(struct h264_device *p_h264,uint32_t w,uint32_t h,uint8
 	enc_cfg.frm_gop 		= 1;	//IPPPP frame number of a gop
 	enc_cfg.rc_en			= 0;	//enc rate control enable
 #else
-	enc_cfg.frm_gop 		= 12;	//IPPPP frame number of a gop (low latency)
+	enc_cfg.frm_gop 		= 20;	//IPPPP frame number of a gop (兼顾低延迟与1080P清晰度)
 	enc_cfg.rc_en			= 1;	//enc rate control enable
 #endif	
 	enc_cfg.rc_grp			= 2;	//mb line number when RC change qp
@@ -2022,13 +2022,13 @@ void h264_main_sensor_cfg(struct h264_device *p_h264,uint32_t w,uint32_t h,uint8
 	enc_cfg.frm_ip_rate_max = 15;
 	enc_cfg.frm_ip_rate_min = 5;
 	enc_cfg.flt3d_en		= 0;	//低延迟图传关闭3D降噪
-	enc_cfg.flt3d_en_last	= 1;	//3D filter enable
-	enc_cfg.flt_noise_lev	= 2;	//0: very low nosie; 1: low; 2: medium; 3: high; 4: very high; naomal usage is: 2
+	enc_cfg.flt3d_en_last	= 0;	//3D filter enable
+	enc_cfg.flt_noise_lev	= 1;	//0: very low nosie; 1: low; 2: medium; 3: high; 4: very high; naomal usage is: 2
     enc_cfg.flt_noise_lev_last = enc_cfg.flt_noise_lev;
-	enc_cfg.ini_qp			= 26;	//initial QP for this sequence, not critical
-	enc_cfg.roi_qp			= 22;	//QP used in ROI windows
+	enc_cfg.ini_qp			= 22;	//initial QP for this sequence, not critical
+	enc_cfg.roi_qp			= 20;	//QP used in ROI windows
 	enc_cfg.gop_rst_3dnr    = 10;   //10个ip gop后，重新使能一下3dnr
-	enc_cfg.auto_ctl_3dnr   = 1;    //需要打开vpp移动帧测，否则无效
+	enc_cfg.auto_ctl_3dnr   = 0;    //关闭自动3DNR避免涂抹细节
 	enc_cfg.ptd_complex     = 20;
 	enc_cfg.pixel_fast_reduce_level = 0;
 	enc_cfg.run_gop_3dnr    = enc_cfg.gop_rst_3dnr;
