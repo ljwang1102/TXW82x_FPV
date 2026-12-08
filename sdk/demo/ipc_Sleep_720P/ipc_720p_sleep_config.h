@@ -67,7 +67,7 @@ MJPG(1路):  MJPG:  10-30(mjpg节点)*16K = 160K-480K  (不同分辨率以及质
 #define CONFIG_CORE_PRINT_LEVEL         6           // 屏蔽 CPU1 调试刷屏日志(如 lmac_bgn_lo_freq_set / 周期状态表)，保留 INFO 及以上
 #define WIFI_ACS_CHAN_LISTS             0x1FFF      //要扫描的信道。每1bit对应1个信道(bit 0~11 -> chan 1~12)
 #define WIFI_PREVENT_PS_MODE_EN         1           //是否尽可能的阻止sta进入休眠
-#define WIFI_TX_AGG_EN                  1           //没时延要求可以开聚合。一般来说连路由就设1，连手机就设0
+#define WIFI_TX_AGG_EN                  0           //低延迟图传关闭聚合，减少MAC层攒包时延
 
 /*****************************************************************
  * VCAM开关,部分io电源域需要打开才有电,参考pmu.h的头文件,这里列出几个电压
@@ -150,7 +150,7 @@ VCAM2开关,部分io电源域需要打开才有电,参考pmu.h的头文件,这�
  * 720P的辅码流是h264(gen420),注意SUB_STREAM_WIDTH需要是与镜头
    等比例关系,包括是H(sdk默认这个是等比例,所以不需要配置H)
  ************************************************************/
-#define SUB_STREAM_EN                   1
+#define SUB_STREAM_EN                   0
 #define SUB_STREAM_WIDTH	            640
 
 /************************************************************************

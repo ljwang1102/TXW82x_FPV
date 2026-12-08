@@ -2000,10 +2000,10 @@ void h264_main_sensor_cfg(struct h264_device *p_h264,uint32_t w,uint32_t h,uint8
 	enc_cfg.wrap_width      = w;
 	enc_cfg.wrap_height     = h;
 	enc_cfg.src_from        = src_from;
-	enc_cfg.enc_bps 		= 4000; //Kbit pre second
+	enc_cfg.enc_bps 		= 2000; //Kbit pre second
 	
 	enc_cfg.still_enc_bps   = 600;    //Kbit pre second
-	enc_cfg.move_enc_bps    = 4000;   //Kbit pre second	
+	enc_cfg.move_enc_bps    = 2000;   //Kbit pre second	
 	enc_cfg.stilltomove     = 0;    //permil for judgmemnt is move or still
 	enc_cfg.move_keep_gop   = 5;
 	enc_cfg.frm_rate		= 25;	//fps
@@ -2011,7 +2011,7 @@ void h264_main_sensor_cfg(struct h264_device *p_h264,uint32_t w,uint32_t h,uint8
 	enc_cfg.frm_gop 		= 1;	//IPPPP frame number of a gop
 	enc_cfg.rc_en			= 0;	//enc rate control enable
 #else
-	enc_cfg.frm_gop 		= 25;	//IPPPP frame number of a gop
+	enc_cfg.frm_gop 		= 12;	//IPPPP frame number of a gop (low latency)
 	enc_cfg.rc_en			= 1;	//enc rate control enable
 #endif	
 	enc_cfg.rc_grp			= 2;	//mb line number when RC change qp
@@ -2021,11 +2021,7 @@ void h264_main_sensor_cfg(struct h264_device *p_h264,uint32_t w,uint32_t h,uint8
 	enc_cfg.frm_ip_rate 	= 10;	//initial (Intra MB line)/(Inter MB line) target bit rate times; not critical parameter.
 	enc_cfg.frm_ip_rate_max = 15;
 	enc_cfg.frm_ip_rate_min = 5;
-#if H264_I_ONLY
-	enc_cfg.flt3d_en		= 0;
-#else
-	enc_cfg.flt3d_en		= 1;	//3D filter enable    对讲机一定要关掉
-#endif	
+	enc_cfg.flt3d_en		= 0;	//低延迟图传关闭3D降噪
 	enc_cfg.flt3d_en_last	= 1;	//3D filter enable
 	enc_cfg.flt_noise_lev	= 2;	//0: very low nosie; 1: low; 2: medium; 3: high; 4: very high; naomal usage is: 2
     enc_cfg.flt_noise_lev_last = enc_cfg.flt_noise_lev;
@@ -2056,10 +2052,10 @@ void h264_second_sensor_cfg(struct h264_device *p_h264,uint32_t w,uint32_t h,uin
 	enc_2_cfg.wrap_width    = w;
 	enc_2_cfg.wrap_height   = h;
 	enc_2_cfg.src_from      = src_from;	
-	enc_2_cfg.enc_bps 		= 1000; //Kbit pre second
+	enc_2_cfg.enc_bps 		= 800; //Kbit pre second
 
 	enc_2_cfg.still_enc_bps = 300;    //Kbit pre second
-	enc_2_cfg.move_enc_bps  = 1000;   //Kbit pre second	
+	enc_2_cfg.move_enc_bps  = 800;   //Kbit pre second	
 	enc_2_cfg.stilltomove   = 0;    //permil for judgmemnt is move or still
 	enc_2_cfg.move_keep_gop = 5;
 	enc_2_cfg.frm_rate		= 25;	//fps
@@ -2067,7 +2063,7 @@ void h264_second_sensor_cfg(struct h264_device *p_h264,uint32_t w,uint32_t h,uin
 	enc_2_cfg.frm_gop		= 1;	//IPPPP frame number of a gop
 	enc_2_cfg.rc_en 		= 0;	//enc rate control enable
 #else
-	enc_2_cfg.frm_gop 		= 25;	//IPPPP frame number of a gop
+	enc_2_cfg.frm_gop 		= 12;	//IPPPP frame number of a gop (low latency)
 	enc_2_cfg.rc_en			= 1;	//enc rate control enable
 #endif	
 	enc_2_cfg.rc_grp		= 2;	//mb line number when RC change qp
@@ -2077,11 +2073,7 @@ void h264_second_sensor_cfg(struct h264_device *p_h264,uint32_t w,uint32_t h,uin
 	enc_2_cfg.frm_ip_rate 	= 10;	//initial (Intra MB line)/(Inter MB line) target bit rate times; not critical parameter.
 	enc_2_cfg.frm_ip_rate_max = 15;
 	enc_2_cfg.frm_ip_rate_min = 5;
-#if H264_I_ONLY
-	enc_2_cfg.flt3d_en		= 0;
-#else
-	enc_2_cfg.flt3d_en		= 1;	//3D filter enable
-#endif	
+	enc_2_cfg.flt3d_en		= 0;	//低延迟图传关闭3D降噪
     enc_2_cfg.flt3d_en_last = 1;	
 	enc_2_cfg.flt_noise_lev	= 2;	//0: very low nosie; 1: low; 2: medium; 3: high; 4: very high; naomal usage is: 2
     enc_2_cfg.flt_noise_lev_last = enc_2_cfg.flt_noise_lev;

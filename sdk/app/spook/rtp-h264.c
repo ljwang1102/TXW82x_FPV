@@ -59,14 +59,13 @@ static int h264_get_sdp( char *dest, int len, int payload, int port, void *d )
 		h264_sample_rate = H264_SAMPLE;//默认采样率
 	}
 	
-	return snprintf( dest, len, "m=video %d RTP/AVP 96\r\na=rtpmap:96 H264/%d\r\na=decode_buf=300\r\n", port,h264_sample_rate);
+	return snprintf( dest, len, "m=video %d RTP/AVP 96\r\na=rtpmap:96 H264/%d\r\na=decode_buf=0\r\n", port,h264_sample_rate);
 }
 
 static int h264_process_frame( struct frame *f, void *d )
 {
 	struct rtp_media *rtp = (struct rtp_media *)d;
 	struct rtp_h264 *out = (struct rtp_h264 *)rtp->private;
-	_os_printf("+");
 	out->f = f;
 	out->d = f->d;
 	out->timestamp = f->timestamp*(rtp->sample_rate/1000);
@@ -281,12 +280,12 @@ static int h264_send_more( rtp_loop_search_ep search, void *ls, void *track, voi
 
 			if( h264->type == 1 )
 			{	
-				h264_send_sps_pps( ep, out, h264, 30 );
+				h264_send_sps_pps( ep, out, h264, 5 );
 			}
 
 			if( ep->sendEnable )
 			{
-				h264_send_nalu_to_endpoint( ep, out, nalu, nalu_len, 1, 30 );
+				h264_send_nalu_to_endpoint( ep, out, nalu, nalu_len, 1, 5 );
 			}
 
 			ep->sendEnable = 1;

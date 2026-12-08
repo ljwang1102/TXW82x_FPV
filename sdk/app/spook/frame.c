@@ -54,7 +54,7 @@
 #define STREAM_LIBC_FREE   av_free
 #define STREAM_LIBC_ZALLOC av_zalloc
 
-#define MAX_RTSP_JPG_RECV 28
+#define MAX_RTSP_JPG_RECV 4
 struct jpg_rtsp_msi
 {
     struct msi *msi;
@@ -338,7 +338,7 @@ void spook_send_thread_stream(struct rtsp_priv *r)
                 cnt_num = 0;
             }
 
-            _os_printf("#");
+            // _os_printf("#");
             ex->f(jpeg, ex->d);
         }
 
