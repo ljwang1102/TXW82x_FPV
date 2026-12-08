@@ -387,45 +387,7 @@ uint32 mipi_csi_check(uint32 csi_data_lane_num, uint32 csi_dev_id, _Sensor_Adpt_
         syscfg_save();
         return TRUE;
     } else {
-        os_printf(KERN_ERR"mipi csi set head thr err index : %d! (last l0=0x%x l1=0x%x state=0x%x)\r\n",
-                  thr_index, (data_lane0 >> 3) & 0xff, (data_lane1 >> 3) & 0xff, state);
-        if (csi_dev_id == HG_MIPI_CSI_DEVID && csi_data_lane_num == 2) {
-            os_printf("[DPHY-PROBE] Scanning all 48 2-lane remap configs...\r\n");
-            for (uint32_t clk_sel = 0; clk_sel < 3; clk_sel++) {
-                for (uint32_t bits = 0; bits < 16; bits++) {
-                    uint32_t test_cfg = 0x08040800 | clk_sel | (bits << 2);
-                    mipi_csi_dphy_cfg(p_dev, test_cfg, 0x17709de7, 0x20, 0x3def, BIT(30), 0, 0, 0);
-                    mipi_csi_hs_rx_zero_cnt_set(p_dev, 0x14);
-                    mipi_csi_get_match_value(p_dev, (void *)&match_value);
-                    uint32_t l0 = ((match_value >> 0) & 0xffff) >> 3 & 0xff;
-                    uint32_t l1 = ((match_value >> 16) & 0xffff) >> 3 & 0xff;
-                    if (l0 > 0x3f || l1 > 0x3f) {
-                        os_printf("[DPHY-HIT] cfg=0x%08x (clk_sel=%d clk_pol=%d swap=%d d0_pol=%d d1_pol=%d) l0=0x%x l1=0x%x\r\n",
-                                  test_cfg, clk_sel, (bits >> 0) & 1, (bits >> 1) & 1, (bits >> 2) & 1, (bits >> 3) & 1, l0, l1);
-                        if (l0 > 0x3f && l1 > 0x3f) {
-                            thr_index = 0;
-                            rx_zero_cnt = 0x08;
-                            while (rx_zero_cnt < 0x30) {
-                                mipi_csi_hs_rx_zero_cnt_set(p_dev, rx_zero_cnt);
-                                mipi_csi_get_match_value(p_dev, (void *)&match_value);
-                                data_lane0 = (match_value >>  0) & 0xffff;
-                                data_lane1 = (match_value >> 16) & 0xffff;
-                                if ((((data_lane0 >> 3) & 0xff) > 0x3f) && (((data_lane1 >> 3) & 0xff) > 0x3f)) {
-                                    thr_buf[thr_index++] = rx_zero_cnt;
-                                }
-                                rx_zero_cnt += 4;
-                            }
-                            if (thr_index) {
-                                mipi_csi_hs_rx_zero_cnt_set(p_dev, thr_buf[(thr_index - 1) >> 1]);
-                                os_printf("[DPHY-PROBE SUCC!] cfg=0x%08x head_thr=%d\r\n", test_cfg, thr_buf[thr_index >> 1]);
-                                return TRUE;
-                            }
-                        }
-                    }
-                }
-            }
-            os_printf("[DPHY-PROBE] Done, no 2-lane lock\r\n");
-        }
+        os_printf(KERN_ERR"mipi csi set head thr err index : %d!\r\n", thr_index);
         return FALSE;
     }
 }

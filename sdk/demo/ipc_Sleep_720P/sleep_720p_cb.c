@@ -33,7 +33,7 @@ static int app_720p_mipi_suspend(void *param1, void *param2, void *param3, void 
 static int app_720p_mipi_resume(void *param1, void *param2, void *param3, void *param4)
 {
     sensor_info_init();
-    mipi_csi_hardware_config(HG_MIPI_CSI_DEVID, 1, CAM_SINGLE_MASTER_MODE, 0, SENSOR_TYPE_MASTER, 24, NULL);
+    mipi_csi_hardware_config(HG_MIPI_CSI_DEVID, 2, CAM_SINGLE_MASTER_MODE, 0, SENSOR_TYPE_MASTER, 25, NULL);
     return RET_OK;
 }
 
