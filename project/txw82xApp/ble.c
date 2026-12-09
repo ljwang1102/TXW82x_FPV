@@ -18,16 +18,28 @@
 #include "syscfg.h"
 #include "lib/bluetooth/uble/ble_demo.h"
 
-/* BLE 配网 */
-#define BLE_NETCONFIG_OK "network_connect_succ"
-
+/* ESP BluFi 配网事件处理 */
 void sys_event_ble_netconfig(uint32 event_id, uint32 data, uint32 priv)
 {
     switch (event_id) {
+        case SYS_EVENT(SYS_EVENT_BLE, SYSEVT_BLE_CONNECTED):
+        case SYS_EVENT(SYS_EVENT_BLE, SYSEVT_BLE_DISCONNECT):
+            blufi_reset();
+            break;
+
+        case SYS_EVENT(SYS_EVENT_WIFI, SYSEVT_WIFI_SCAN_DONE):
+#if SYS_APP_BLENC == 2
+            if (blufi_is_scan_pending()) {
+                blufi_send_wifi_list();
+            }
+#endif
+            break;
+
         case SYS_EVENT(SYS_EVENT_WIFI, SYSEVT_WIFI_CONNECTTED):
 #if SYS_APP_BLENC == 2
-            os_printf(KERN_NOTICE"WiFi Connected, BLE Notify: %s\r\n", BLE_NETCONFIG_OK);
-            uble_gatt_notify(10, (uint8 *)BLE_NETCONFIG_OK, os_strlen(BLE_NETCONFIG_OK));
+            os_printf(KERN_NOTICE"WiFi Connected, BluFi report status\r\n");
+            blufi_set_connecting(0);
+            blufi_send_wifi_report(1);
             os_sleep(1);
             os_printf(KERN_NOTICE"BLE Close!\r\n");
             ble_set_mode(0, 38);     //close BLE
@@ -35,8 +47,22 @@ void sys_event_ble_netconfig(uint32 event_id, uint32 data, uint32 priv)
 #endif
             break;
 
+        case SYS_EVENT(SYS_EVENT_WIFI, SYSEVT_WIFI_CONNECT_FAIL):
+        case SYS_EVENT(SYS_EVENT_WIFI, SYSEVT_WIFI_WRONG_KEY):
+#if SYS_APP_BLENC == 2
+            if (blufi_is_connecting()) {
+                blufi_set_connecting(0);
+                blufi_send_wifi_report(0);
+            }
+#endif
+            break;
+
         case SYS_EVENT(SYS_EVENT_BLE, SYSEVT_BLE_NETWORK_CONFIGURED):
-            wpa_passphrase(sys_cfgs.ssid, (char *)sys_cfgs.passwd, sys_cfgs.psk);
+            if (sys_cfgs.key_mgmt != WPA_KEY_MGMT_NONE && sys_cfgs.passwd[0] != '\0') {
+                wpa_passphrase(sys_cfgs.ssid, (char *)sys_cfgs.passwd, sys_cfgs.psk);
+            } else {
+                os_memset(sys_cfgs.psk, 0, sizeof(sys_cfgs.psk));
+            }
             sys_cfgs.wifi_mode = WIFI_MODE_STA;
             syscfg_save();
 
@@ -44,6 +70,9 @@ void sys_event_ble_netconfig(uint32 event_id, uint32 data, uint32 priv)
             ieee80211_iface_stop(WIFI_MODE_STA);
             wificfg_flush(WIFI_MODE_STA);
             netdev_set_wifi_mode((struct netdev *)dev_get(HG_WIFI0_DEVID), WIFI_MODE_STA);
+#if SYS_APP_BLENC == 2
+            blufi_set_connecting(1);
+#endif
             ieee80211_iface_start(WIFI_MODE_STA);
 #if SYS_APP_BLENC == 1
             ble_set_mode(0, 38);

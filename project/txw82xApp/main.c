@@ -45,7 +45,8 @@ extern void sys_network_init(void);
 extern void sys_dhcpd_start(void);
 extern void sys_wifi_pair_init(void);
 extern void sys_wifi_pair_led_init(void);
-extern void sys_ble_init();
+extern void sys_ble_init(void);
+extern void sys_ble_netconfig_init(void);
 
 /****************************************************
  * @brief 初始化编码解码器,同时是否支持播放器
